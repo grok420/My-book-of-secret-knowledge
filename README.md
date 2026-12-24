@@ -8,7 +8,7 @@
 
 This is a book you use with a terminal open next to it. Each chapter gives you a short list of tools worth knowing, commands you can paste, and exercises that let you break things safely.
 
-It is kept by [Eric](https://github.com/grok420), for anyone who learns Linux, networking and security by trying things.
+It is [Eric's](https://github.com/grok420) own reference for Linux, networking and security, shared as it is. If you learn by trying things, it may suit you too.
 
 ## Start here
 
