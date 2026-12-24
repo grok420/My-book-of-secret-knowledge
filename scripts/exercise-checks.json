@@ -159,5 +159,10 @@
     "expect": [
       "^version 3$"
     ]
+  },
+  "networking#2": {
+    "needs": [
+      "nmap"
+    ]
   }
 }
