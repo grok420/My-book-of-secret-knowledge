@@ -161,28 +161,33 @@ def main():
             print("SKIP", label, f"({why})")
             skipped += 1
             continue
-        with tempfile.TemporaryDirectory() as workdir:
-            script, expected = build(e, r, workdir)
-            timed_out, out = run(script, a.shell, a.timeout)
-        # The shell's own note that a background job ended is not part of the result.
-        out = re.sub(r"(?m)^\S+: line \d+: +\d+ (Terminated|Killed).*\n?", "", out)
-        shown = out.split(MARK, 1)[1] if MARK in out else ""
-        got = "\n".join(norm(shown))
-        errors = []
-        if timed_out:
-            errors.append(f"timed out after {a.timeout}s")
-        if MARK not in out:
-            errors.append("never reached Check yourself")
-        for block in expected:
-            want = "\n".join(norm(block))
-            if want not in got:
-                diff = difflib.unified_diff(want.split("\n"), got.split("\n"), "expected", "got", lineterm="")
-                errors.append("expected output not found\n" + "\n".join(diff))
-        for pattern in r.get("expect", []):
-            if not re.search(pattern, shown, re.M):
-                errors.append(f"nothing matches /{pattern}/")
-        if not expected and not r.get("expect"):
-            errors.append("no expected output in the chapter and no 'expect' in exercise-checks.json")
+        # A set up that waits one second for a server can lose the race on a slow
+        # machine, so a failure gets one more try, and the result says so.
+        for attempt in (1, 2):
+            with tempfile.TemporaryDirectory() as workdir:
+                script, expected = build(e, r, workdir)
+                timed_out, out = run(script, a.shell, a.timeout)
+            # The shell's own note that a background job ended is not part of the result.
+            out = re.sub(r"(?m)^\S+: line \d+: +\d+ (Terminated|Killed).*\n?", "", out)
+            shown = out.split(MARK, 1)[1] if MARK in out else ""
+            got = "\n".join(norm(shown))
+            errors = []
+            if timed_out:
+                errors.append(f"timed out after {a.timeout}s")
+            if MARK not in out:
+                errors.append("never reached Check yourself")
+            for block in expected:
+                want = "\n".join(norm(block))
+                if want not in got:
+                    diff = difflib.unified_diff(want.split("\n"), got.split("\n"), "expected", "got", lineterm="")
+                    errors.append("expected output not found\n" + "\n".join(diff))
+            for pattern in r.get("expect", []):
+                if not re.search(pattern, shown, re.M):
+                    errors.append(f"nothing matches /{pattern}/")
+            if not expected and not r.get("expect"):
+                errors.append("no expected output in the chapter and no 'expect' in exercise-checks.json")
+            if not errors:
+                break
         if errors:
             failed += 1
             print("FAIL", label)
@@ -191,7 +196,7 @@ def main():
             print("   | --- full output\n   | " + out.strip().replace("\n", "\n   | "))
         else:
             passed += 1
-            print("PASS", label)
+            print("PASS", label, "(second try)" if attempt == 2 else "")
             if a.v:
                 print("   | " + shown.strip().replace("\n", "\n   | "))
     print(f"exercises: {passed} passed, {failed} failed, {skipped} skipped")

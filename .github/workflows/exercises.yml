@@ -23,5 +23,7 @@ jobs:
           else
             brew install -q socat tmux nmap
           fi
+      - name: Start Python once, so the first exercise does not pay for it
+        run: python3 -c 'import http.server, socket, json, ssl'
       - name: Check every exercise
         run: python3 scripts/check_exercises.py --shell /bin/bash
