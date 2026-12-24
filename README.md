@@ -1,17 +1,17 @@
 <p align="center">
-  <a href="https://github.com/trimstray/the-book-of-secret-knowledge">
-    <img src="https://github.com/trimstray/the-book-of-secret-knowledge/blob/master/static/img/the-book-of-secret-knowledge-preview.png" alt="Master">
+  <a href="https://github.com/grok420/My-book-of-secret-knowledge">
+    <img src="static/img/my-book-of-secret-knowledge.png" width="800" alt="My Book of Secret Knowledge">
   </a>
 </p>
 
-<p align="center">"<i>Knowledge is powerful, be careful how you use it!</i>"</p>
+<p align="center">"<i>Read it. Run it. Break it. Learn it.</i>"</p>
 
-<h4 align="center">A collection of inspiring lists, manuals, cheatsheets, blogs, hacks, one-liners, cli/web tools, and more.</h4>
+<h4 align="center">A hands-on collection of tools, manuals, cheatsheets, blogs, hacks, and shell one-liners.</h4>
 
 <br>
 
 <p align="center">
-  <a href="https://github.com/trimstray/the-book-of-secret-knowledge/pulls">
+  <a href="https://github.com/grok420/My-book-of-secret-knowledge/pulls">
     <img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg?longCache=true" alt="Pull Requests">
   </a>
   <a href="LICENSE.md">
@@ -25,7 +25,9 @@
 
 ## :notebook_with_decorative_cover: &nbsp;What is it?
 
-This repository is a collection of various materials and tools that I use every day in my work. It contains a lot of useful information gathered in one piece. It is an invaluable source of knowledge for me that I often look back on.
+This is my own copy of a much-loved reference: tools, manuals, cheat sheets and shell one-liners, gathered in one place. I use it to learn by doing, so the best way to read it is with a terminal open next to it.
+
+It is a fork of [The Book of Secret Knowledge](https://github.com/trimstray/the-book-of-secret-knowledge) by trimstray. See **[Credits](#credits)**.
 
 ## :restroom: &nbsp;For whom?
 
@@ -56,26 +58,15 @@ Before adding a pull request, please see the **[contributing guidelines](.github
 
 All **suggestions/PR** are welcome!
 
-### Code Contributors
+### Credits
 
-This project exists thanks to all the people who contribute.
+This project is based on **[The Book of Secret Knowledge](https://github.com/trimstray/the-book-of-secret-knowledge)**, created by [trimstray](https://github.com/trimstray) and its [contributors](https://github.com/trimstray/the-book-of-secret-knowledge/graphs/contributors). They collected and wrote the material this version starts from.
 
-<a href="https://github.com/trimstray/the-book-of-secret-knowledge/graphs/contributors"><img src="https://opencollective.com/the-book-of-secret-knowledge/contributors.svg?width=890&button=false"></a>
-
-### Financial Contributors
-
-<p align="left">
-  <a href="https://opencollective.com/the-book-of-secret-knowledge" alt="Financial Contributors on Open Collective">
-    <img src="https://img.shields.io/opencollective/backers/the-book-of-secret-knowledge?style=for-the-badge&color=FF4500&labelColor=A9A9A9"></a>
-  </a>
-  <a href="https://opencollective.com/the-book-of-secret-knowledge" alt="Financial Contributors on Open Collective">
-    <img src="https://img.shields.io/opencollective/sponsors/the-book-of-secret-knowledge?style=for-the-badge&color=FF4500&labelColor=A9A9A9"></a>
-  </a>
-</p>
+The original is released under the MIT License, and its copyright and permission notice are kept in [LICENSE.md](LICENSE.md). This fork is maintained separately by [grok420](https://github.com/grok420) and is not endorsed by the original author.
 
 ## :newspaper: &nbsp;RSS Feed & Updates
 
-GitHub exposes an [RSS/Atom](https://github.com/trimstray/the-book-of-secret-knowledge/commits.atom) feed of the commits, which may also be useful if you want to be kept informed about all changes.
+GitHub exposes an [RSS/Atom](https://github.com/grok420/My-book-of-secret-knowledge/commits.atom) feed of the commits, which may also be useful if you want to be kept informed about all changes.
 
 ## :ballot_box_with_check: &nbsp;ToDo
 
@@ -106,7 +97,7 @@ Only main chapters:
 - **[Shell Tricks](#shell-tricks-toc)**
 - **[Shell Functions](#shell-functions-toc)**
 
-## :trident: &nbsp;The Book of Secret Knowledge (Chapters)
+## :trident: &nbsp;My Book of Secret Knowledge (Chapters)
 
 #### CLI Tools &nbsp;[<sup>[TOC]</sup>](#anger-table-of-contents)
 
@@ -3034,7 +3025,7 @@ gpg2 --batch --list-packets archive.gpg
 
 ___
 
-##### Tool: [system-other](https://github.com/trimstray/the-book-of-secret-knowledge#tool-system-other)
+##### Tool: [system-other](#tool-system-other)
 
 ###### Reboot system from init
 
@@ -3940,7 +3931,7 @@ certbot certonly -d example.com -d www.example.com --rsa-key-size 4096
 
 ___
 
-##### Tool: [network-other](https://github.com/trimstray/the-book-of-secret-knowledge#tool-network-other)
+##### Tool: [network-other](#tool-network-other)
 
 ###### Get all subnets for specific AS (Autonomous system)
 
