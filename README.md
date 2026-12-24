@@ -1,81 +1,36 @@
 <p align="center">
-  <a href="https://github.com/grok420/My-book-of-secret-knowledge">
-    <img src="static/img/my-book-of-secret-knowledge.png" width="800" alt="My Book of Secret Knowledge">
-  </a>
+  <img src="static/img/my-book-of-secret-knowledge.png" width="800" alt="My Book of Secret Knowledge">
 </p>
 
-<p align="center">"<i>Read it. Run it. Break it. Learn it.</i>"</p>
+# My Book of Secret Knowledge
 
-<h4 align="center">A hands-on collection of tools, manuals, cheatsheets, blogs, hacks, and shell one-liners.</h4>
+*Read it. Run it. Break it. Learn it.*
 
-<br>
+This is a book you use with a terminal open next to it. Each chapter gives you a short list of tools worth knowing, commands you can paste, and exercises that let you break things safely.
 
-<p align="center">
-  <a href="https://github.com/grok420/My-book-of-secret-knowledge/pulls">
-    <img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg?longCache=true" alt="Pull Requests">
-  </a>
-  <a href="LICENSE.md">
-    <img src="https://img.shields.io/badge/License-MIT-lightgrey.svg?longCache=true" alt="MIT License">
-  </a>
-</p>
+It is kept by [Eric](https://github.com/grok420), for anyone who learns Linux, networking and security by trying things.
 
-<br>
+ERIC: In one sentence, why do you keep this book?
 
-****
+ERIC: Which system do you run these commands on: Linux, a Mac, or Windows?
 
-## :notebook_with_decorative_cover: &nbsp;What is it?
+## Start here
 
-This is my own copy of a much-loved reference: tools, manuals, cheat sheets and shell one-liners, gathered in one place. I use it to learn by doing, so the best way to read it is with a terminal open next to it.
+1. Read the picks in [Command line](chapters/command-line.md) and try three of the commands.
+2. Do its first exercise. It takes about five minutes.
+3. Want more? Ten more tasks are in [Exercises](EXERCISES.md).
 
-It is a fork of [The Book of Secret Knowledge](https://github.com/trimstray/the-book-of-secret-knowledge) by trimstray. See **[Credits](#credits)**.
+## Contributing
 
-## :restroom: &nbsp;For whom?
+Corrections and suggestions are welcome as [pull requests](https://github.com/grok420/My-book-of-secret-knowledge/pulls). Read the [contributing guide](.github/CONTRIBUTING.md) first.
 
-For everyone, really. Here everyone can find their favourite tastes. But to be perfectly honest, it is aimed towards System and Network administrators, DevOps, Pentesters, and Security Researchers.
+## Credits
 
-## :information_source: &nbsp;Contributing
+This book is based on [The Book of Secret Knowledge](https://github.com/trimstray/the-book-of-secret-knowledge) by [trimstray](https://github.com/trimstray) and its [contributors](https://github.com/trimstray/the-book-of-secret-knowledge/graphs/contributors), who collected and wrote the material it starts from. The original is under the MIT License, and its notice is kept in [LICENSE.md](LICENSE.md). This version is maintained separately and is not endorsed by the original author.
 
-If you find something which doesn't make sense, or something doesn't seem right, please make a pull request and please add valid and well-reasoned explanations about your changes or comments.
+---
 
-A few simple rules for this project:
-
-- inviting and clear
-- not tiring
-- useful
-
-These below rules may be better:
-
-- easy to contribute to (Markdown + HTML ...)
-- easy to find (simple TOC, maybe it's worth extending them?)
-
-Url marked **\*** is temporary unavailable. Please don't delete it without confirming that it has permanently expired.
-
-Before adding a pull request, please see the **[contributing guidelines](.github/CONTRIBUTING.md)**. You should also remember about this:
-
-```diff
-+ This repository is not meant to contain everything but only good quality stuff.
-```
-
-All **suggestions/PR** are welcome!
-
-### Credits
-
-This project is based on **[The Book of Secret Knowledge](https://github.com/trimstray/the-book-of-secret-knowledge)**, created by [trimstray](https://github.com/trimstray) and its [contributors](https://github.com/trimstray/the-book-of-secret-knowledge/graphs/contributors). They collected and wrote the material this version starts from.
-
-The original is released under the MIT License, and its copyright and permission notice are kept in [LICENSE.md](LICENSE.md). This fork is maintained separately by [grok420](https://github.com/grok420) and is not endorsed by the original author.
-
-## :newspaper: &nbsp;RSS Feed & Updates
-
-GitHub exposes an [RSS/Atom](https://github.com/grok420/My-book-of-secret-knowledge/commits.atom) feed of the commits, which may also be useful if you want to be kept informed about all changes.
-
-## :ballot_box_with_check: &nbsp;ToDo
-
-- [ ] Add new stuff...
-- [ ] Add useful shell functions
-- [ ] Add one-liners for collection tools (eg. CLI Tools)
-- [ ] Sort order in lists
-
-New items are also added on a regular basis.
+The original chapters follow, until they are reworked. A link marked **\*** is temporarily unavailable.
 
 ## :anger: &nbsp;Table of Contents
 
