@@ -4,15 +4,14 @@
 
 If you would like to support this project, have an interesting idea how to improve the operation of this tool, or if you found some errors - fork this, add your fixes, and add a pull request of your branch to the **master branch**.
 
-## Using the issue tracker
+## Suggesting changes
 
-The [issue tracker](https://github.com/trimstray/the-book-of-secret-knowledge/issues) is
-the preferred channel for bug reports, features requests and submitting pull requests, but please respect the following restrictions:
+[Pull requests](https://github.com/grok420/My-book-of-secret-knowledge/pulls) are the preferred channel for bug reports, suggestions and fixes, but please respect the following restrictions:
 
-* Please **do not** use the issue tracker for personal support requests (use
+* Please **do not** use pull requests for personal support requests (use
   [Stack Overflow](https://stackoverflow.com) or IRC)
 
-* Please **do not** derail or troll issues. Keep the discussion on topic and
+* Please **do not** derail or troll discussions. Keep the discussion on topic and
   respect the opinions of others
 
 ## Signature of commit
@@ -36,7 +35,7 @@ When creating a pull request, please heed the following:
 ## How to find broken links?
 
 ```bash
-git clone https://github.com/trimstray/the-book-of-secret-knowledge && cd the-book-of-secret-knowledge
+git clone https://github.com/grok420/My-book-of-secret-knowledge && cd My-book-of-secret-knowledge
 
 for i in $(sed -n 's/.*href="\([^"]*\).*/\1/p' README.md | grep -v "^#") ; do
 
