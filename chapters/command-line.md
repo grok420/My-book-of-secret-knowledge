@@ -38,7 +38,7 @@ After this chapter you can move around a terminal quickly, control where a comma
 
 ## Commands
 
-These are for bash. They were run on Ubuntu 24.04 with bash 5.2, and have not been tried on a Mac.
+These are for bash. They were run on Ubuntu 24.04 with bash 5.2, and written to work on a Mac too, but have not been tried on one.
 
 ### Get around
 
@@ -75,11 +75,10 @@ type -a echo
 
 ```text
 echo is a shell builtin
-echo is /usr/bin/echo
 echo is /bin/echo
 ```
 
-The first line is the one you get. The help for a builtin is `help echo`, not `man echo`.
+The first line is the one you get. You may see more than one file below it. The help for a builtin is `help echo`, not `man echo`.
 
 ### Control the output
 
@@ -128,7 +127,7 @@ The top few are worth an alias. If your history shows dates, change `$2` to the 
 #### Count in steps
 
 ```bash
-for i in {01..10..3}; do echo "part-$i"; done
+seq -f 'part-%02g' 1 3 10
 ```
 
 ```text
@@ -137,6 +136,8 @@ part-04
 part-07
 part-10
 ```
+
+The three numbers are the start, the step and the end.
 
 #### Write several lines to a file
 
@@ -175,7 +176,14 @@ script --timing=session.time session.log
 scriptreplay --timing=session.time session.log
 ```
 
-The first command starts recording, and `exit` stops it. Anything you type or show on screen is saved, so keep passwords out of it.
+On a Mac:
+
+```bash
+script -r session.log
+script -p session.log
+```
+
+In both, the first command starts recording, and `exit` stops it. Anything you type or show on screen is saved, so keep passwords out of it.
 
 ## Exercises
 
@@ -262,13 +270,13 @@ EOF
 **Check yourself**
 
 ```bash
-rm -rf saved && bash backup.sh && ls -1 saved
+rm -rf saved && bash backup.sh && find saved -type f | sort
 ```
 
 ```text
-beach.jpg
-birthday cake.jpg
-new year.jpg
+saved/beach.jpg
+saved/birthday cake.jpg
+saved/new year.jpg
 ```
 
 <details>
@@ -381,7 +389,7 @@ touch notes.md todo.md draft.tmp debug.log old.bak .env
 **Check yourself**
 
 ```bash
-ls -A
+ls -A1
 ```
 
 ```text

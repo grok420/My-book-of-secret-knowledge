@@ -33,7 +33,7 @@ After this chapter you can tell why two machines are not talking, look up anythi
 
 ## Commands
 
-These are for bash. They were run on Ubuntu 24.04 with bash 5.2, and have not been tried on a Mac. Commands that need the internet, another machine or an extra tool have not been tested. Scan and capture only on networks you own or have permission to test.
+These are for bash. They were run on Ubuntu 24.04 with bash 5.2, and written to work on a Mac too, but have not been tried on one. Commands that need the internet, another machine or an extra tool have not been tested. Scan and capture only on networks you own or have permission to test.
 
 ### Check your own machine
 
@@ -43,10 +43,22 @@ These are for bash. They were run on Ubuntu 24.04 with bash 5.2, and have not be
 ip -br addr
 ```
 
+On a Mac:
+
+```bash
+ifconfig | grep 'inet '
+```
+
 #### Ports that are open here
 
 ```bash
 ss -tlnp
+```
+
+On a Mac:
+
+```bash
+sudo lsof -nP -iTCP -sTCP:LISTEN
 ```
 
 `127.0.0.1` means only this machine can connect. `0.0.0.0` or `*` means anyone who can reach it.
@@ -68,14 +80,18 @@ nc -vz -w 2 192.168.1.10 22
 #### The same test with nothing but bash
 
 ```bash
-timeout 2 bash -c '</dev/tcp/192.168.1.10/22' && echo open || echo closed
+bash -c '</dev/tcp/192.168.1.10/22' && echo open || echo closed
 ```
+
+If a firewall drops the request, this can hang for a minute. Press `Ctrl-c` to give up.
 
 #### Where packets get lost
 
 ```bash
 mtr -rwc 10 example.com
 ```
+
+On a Mac, put `sudo` in front.
 
 Loss that appears at one step and is gone at the next is normal. Loss that continues to the end is a problem.
 
@@ -175,6 +191,8 @@ Wireshark opens the same file.
 sudo tcpdump -ni lo -A port 8000
 ```
 
+On a Mac, use `lo0` instead of `lo`.
+
 Try it against your own test server. This is why passwords should never travel over plain HTTP.
 
 ### Move data without a server
@@ -182,11 +200,11 @@ Try it against your own test server. This is why passwords should never travel o
 #### Send a folder to another machine
 
 ```bash
-nc -l 5000 | tar -xzf -
+nc -d -l 5000 | tar -xzf -
 tar -czf - project | nc -N 192.168.1.10 5000
 ```
 
-Start the first command on the receiving machine, then the second on the sending one. Nothing is encrypted, so use it only on a network you trust.
+Start the first command on the receiving machine, then the second on the sending one. On a Mac, leave out `-N`. Nothing is encrypted, so use it only on a network you trust.
 
 #### Connect two things that don't fit
 
@@ -262,7 +280,7 @@ mkdir sender receiver
 head -c 100000 /dev/urandom > sender/photo.raw
 ```
 
-**Try it:** In the background, start `nc` listening on `127.0.0.1` port 5055, and save what arrives as `receiver/photo.raw`. Then use a second `nc` to send the file.
+**Try it:** In the background, start `nc -d` listening on `127.0.0.1` port 5055, and save what arrives as `receiver/photo.raw`. Then use a second `nc` to send the file.
 
 **Check yourself**
 
@@ -278,13 +296,13 @@ identical
 <summary>Answer</summary>
 
 ```bash
-nc -l 127.0.0.1 5055 > receiver/photo.raw &
+nc -d -l 127.0.0.1 5055 > receiver/photo.raw &
 sleep 1
 nc -N 127.0.0.1 5055 < sender/photo.raw
 wait
 ```
 
-`-N` closes the connection at the end of the file, so that the receiver knows it is done. Some versions of `nc` don't have `-N` and use `-q 0` instead.
+On a Mac, leave out `-N`. On Linux it closes the connection at the end of the file, so that the receiver knows it is done. The Mac version does that by itself. `-d` stops the listener from reading your keyboard while it is in the background.
 
 </details>
 
@@ -298,7 +316,7 @@ wait
 
 ```bash
 LAB=$(mktemp -d) && cd "$LAB"
-shuf -i 8100-8199 -n 3 | sort > secret.txt
+seq 8100 8199 | sort -R | head -n 3 | sort > secret.txt
 while read -r port; do
   python3 -m http.server "$port" --bind 127.0.0.1 > /dev/null 2>&1 &
 done < secret.txt
@@ -341,13 +359,12 @@ Before you clean up, stop the servers with `kill $(jobs -p)`.
 
 ```bash
 LAB=$(mktemp -d) && cd "$LAB"
-timeout 5 nc -u -l 127.0.0.1 5353 > question.bin &
+nc -d -u -l 127.0.0.1 5300 > question.bin &
+LISTENER=$!
 sleep 1
 ```
 
-You have five seconds before the listener stops. Run the set up again if you miss it.
-
-**Try it:** Use `dig` to ask `127.0.0.1` on port 5353 for `secret.example`. Nobody answers, so `dig` gives up. Then look at `question.bin`.
+**Try it:** Use `dig` to ask `127.0.0.1` on port 5300 for `secret.example`. Nobody answers, so `dig` gives up. Then look at `question.bin`.
 
 **Check yourself**
 
@@ -361,7 +378,7 @@ You can read `secret` and `example` on the right. Your first two bytes will be d
 <summary>Answer</summary>
 
 ```bash
-dig @127.0.0.1 -p 5353 +tries=1 +timeout=1 secret.example
+dig @127.0.0.1 -p 5300 +tries=1 +timeout=1 secret.example
 hexdump -C question.bin
 ```
 
@@ -369,7 +386,9 @@ The byte before `secret` is `06` and the byte before `example` is `07`. DNS writ
 
 </details>
 
-**Go further:** ask for an `MX` record and find the one byte that changed near the end of the name.
+Before you clean up, run `kill "$LISTENER"`.
+
+**Go further:** stop the listener, run the set up again, ask for an `MX` record, and find the one byte that changed near the end of the name.
 
 ### 4. Open a door to a hidden service
 
@@ -411,4 +430,4 @@ sleep 1
 
 Before you clean up, run `kill "$RELAY" "$HIDDEN"`.
 
-**Go further:** Docker works this way. If you have it, find its socket file with `ls -l /var/run/docker.sock` and work out who is allowed to use it.
+**Go further:** Docker works this way. If you have it, find its socket file with `ls -lL /var/run/docker.sock` and work out who is allowed to use it.

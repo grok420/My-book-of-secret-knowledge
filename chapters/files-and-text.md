@@ -26,7 +26,7 @@ After this chapter you can find any file, pull answers out of logs and settings,
 
 ## Commands
 
-These are for bash. They were run on Ubuntu 24.04 with bash 5.2, and have not been tried on a Mac.
+These are for bash. They were run on Ubuntu 24.04 with bash 5.2, and written to work on a Mac too, but have not been tried on one.
 
 ### Find files
 
@@ -41,7 +41,7 @@ The minus means "less than". A plain `60` means exactly 60 minutes ago.
 #### The newest files first
 
 ```bash
-find . -type f -printf '%T+ %p\n' | sort -r | head
+find . -type f -exec ls -lt {} + | head
 ```
 
 #### Files over 20 MB
@@ -53,14 +53,16 @@ find . -type f -size +20M
 #### The biggest folders here
 
 ```bash
-du -h --max-depth=1 . | sort -rh | head
+du -h -d 1 . | sort -rh | head
 ```
 
-#### Two files with the same contents
+#### Extra copies of the same file
 
 ```bash
-find . -type f -exec md5sum {} + | sort | uniq -w 33 --all-repeated=separate
+find . -type f -exec shasum {} + | sort | awk 'seen[$1]++'
 ```
+
+This lists every copy after the first. `shasum` prints a fingerprint of the contents, and `seen[$1]++` is true from the second time a fingerprint appears.
 
 #### What is missing from a copy
 
@@ -212,7 +214,7 @@ The original stays in `app.conf.bak`.
 **Warning:** this changes files in place. Commit or copy the folder first.
 
 ```bash
-find . -type f -not -path '*/.git/*' -print0 | xargs -0 sed -i 's/staging/production/g'
+find . -type f -not -path '*/.git/*' -print0 | xargs -0 perl -pi -e 's/staging/production/g'
 ```
 
 #### Delete some lines
@@ -221,13 +223,15 @@ find . -type f -not -path '*/.git/*' -print0 | xargs -0 sed -i 's/staging/produc
 sed '2,4d' names.txt
 ```
 
-This prints the result and leaves the file alone. Add `-i` to change the file.
+This prints the result and leaves the file alone. Add `-i.bak` to change the file and keep the original.
 
 #### Remove spaces at the ends of lines
 
 ```bash
-sed -i 's/[[:space:]]*$//' notes.txt
+perl -pi -e 's/[ \t]+$//' notes.txt
 ```
+
+`perl -pi -e` edits a file in place on every system. `sed -i` works differently on Linux and on a Mac.
 
 #### Compare two JSON files
 
@@ -398,15 +402,12 @@ echo sunset > phone/IMG_03.jpg
 echo sunset > laptop/sunset.jpg
 ```
 
-**Try it:** List the photos that have the same contents. Print only the file names, with a blank line between groups.
+**Try it:** List only the extra copies, so that one photo from each pair is left out and the dog is not listed at all. Print just the file names.
 
 **Check yourself:** your command prints
 
 ```text
-./laptop/holiday.jpg
 ./phone/IMG_01.jpg
-
-./laptop/sunset.jpg
 ./phone/IMG_03.jpg
 ```
 
@@ -414,14 +415,14 @@ echo sunset > laptop/sunset.jpg
 <summary>Answer</summary>
 
 ```bash
-find . -type f -exec md5sum {} + | sort | uniq --all-repeated=separate -w 33 | cut -c 35-
+find . -type f -exec shasum {} + | sort | awk 'seen[$1]++' | cut -c 43-
 ```
 
-`md5sum` prints a 32-character fingerprint of the contents, then the name. `-w 33` makes `uniq` compare only the fingerprint. The name starts at character 35.
+`shasum` prints a 40-character fingerprint of the contents, two spaces, then the name. `seen[$1]++` is 0 the first time a fingerprint appears, so `awk` prints only the later ones.
 
 </details>
 
-**Go further:** print only the extra copies, so that one file from each group is left out.
+**Go further:** print every file that has a twin, including the first one, with a blank line between groups.
 
 ### 5. Rename a word across a project
 
@@ -457,7 +458,7 @@ grep -r . . | sort
 <summary>Answer</summary>
 
 ```bash
-find . -type f -not -path '*/.git/*' -print0 | xargs -0 sed -i 's/staging/production/g'
+find . -type f -not -path '*/.git/*' -print0 | xargs -0 perl -pi -e 's/staging/production/g'
 ```
 
 The slash after `.git` matters. Without it, the pattern `*/.git*` also skips `.gitignore`. `-print0` with `xargs -0` keeps `read me.txt` in one piece.

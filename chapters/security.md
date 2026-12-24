@@ -41,7 +41,7 @@ After this chapter you can check a machine for common weak spots, protect your o
 
 ## Commands
 
-These are for bash. They were run on Ubuntu 24.04 with bash 5.2, and have not been tried on a Mac. Commands that need the internet, another machine or an extra tool have not been tested. Test only systems that are yours, or that you have written permission to test.
+These are for bash. They were run on Ubuntu 24.04 with bash 5.2, and written to work on a Mac too, but have not been tried on one. Commands that need the internet, another machine or an extra tool have not been tested. Test only systems that are yours, or that you have written permission to test.
 
 ### Check a machine
 
@@ -54,7 +54,7 @@ sudo lynis audit system
 #### Programs that run with someone else's rights
 
 ```bash
-sudo find / -xdev -type f -perm /6000 -exec ls -l {} +
+sudo find / -xdev -type f \( -perm -4000 -o -perm -2000 \) -exec ls -l {} +
 ```
 
 Look up any name you don't expect in [GTFOBins](https://gtfobins.github.io/).
@@ -62,7 +62,7 @@ Look up any name you don't expect in [GTFOBins](https://gtfobins.github.io/).
 #### Files that anyone can change
 
 ```bash
-sudo find / -xdev -type f -perm -o+w
+sudo find / -xdev -type f -perm -0002
 ```
 
 #### Failed logins over SSH
@@ -72,6 +72,12 @@ sudo journalctl -u ssh --since today | grep "Failed password"
 ```
 
 The service is called `sshd` on some systems.
+
+On a Mac:
+
+```bash
+log show --last 1d --predicate 'process BEGINSWITH "sshd"' | grep -i failed
+```
 
 #### Weak settings on an SSH server
 
@@ -91,7 +97,7 @@ openssl rand -base64 24
 
 ```bash
 read -rs PASSWORD
-HASH=$(printf %s "$PASSWORD" | sha1sum | cut -c 1-40 | tr a-f A-F)
+HASH=$(printf %s "$PASSWORD" | shasum | cut -c 1-40 | tr a-f A-F)
 curl -s "https://api.pwnedpasswords.com/range/${HASH:0:5}" | grep "${HASH:5}" || echo "not found"
 ```
 
@@ -109,7 +115,7 @@ The first command makes `notes.txt.gpg` and leaves the original in place.
 #### Check a download against its published fingerprint
 
 ```bash
-sha256sum -c SHA256SUMS --ignore-missing
+shasum -a 256 -c SHA256SUMS --ignore-missing
 ```
 
 #### Delete a file so that it is hard to recover
@@ -119,6 +125,8 @@ sha256sum -c SHA256SUMS --ignore-missing
 ```bash
 shred -u secret.txt
 ```
+
+This is only for Linux. On a Mac, turn on FileVault, which encrypts the whole disk.
 
 ### Look for leaked secrets
 
@@ -151,13 +159,13 @@ cd ~ && rm -rf -- "${LAB:?}"
 ```bash
 LAB=$(mktemp -d) && cd "$LAB"
 for name in login pay search help; do echo "code for $name v1" > "$name.sh"; done
-touch -d '2026-01-01' ./*.sh
+touch -t 202601010000 ./*.sh
 ```
 
 **Try it:** Record a fingerprint of every script in `known-good.txt`. Then run this, which changes one file at random and hides its tracks:
 
 ```bash
-victim=$(ls ./*.sh | shuf -n 1); sed -i 's/v1/v2/' "$victim"; touch -d '2026-01-01' "$victim"; unset victim
+victim=$(ls ./*.sh | sort -R | head -n 1); perl -pi -e 's/v1/v2/' "$victim"; touch -t 202601010000 "$victim"; unset victim
 ```
 
 Use your fingerprints to name the file that changed.
@@ -176,13 +184,13 @@ This prints the same file that you found.
 Before the change:
 
 ```bash
-sha256sum ./*.sh > known-good.txt
+shasum -a 256 ./*.sh > known-good.txt
 ```
 
 After it:
 
 ```bash
-sha256sum -c --quiet known-good.txt
+shasum -a 256 -c known-good.txt | grep -v OK
 ```
 
 The size and the date are the same, but one changed character gives a completely different fingerprint.
@@ -200,7 +208,7 @@ The size and the date are the same, but one changed character gives a completely
 ```bash
 LAB=$(mktemp -d) && cd "$LAB"
 printf '%s\n' 123456 password qwerty dragon letmein monkey sunshine iloveyou football admin > words.txt
-shuf -n 1 words.txt | tr -d '\n' | sha256sum | cut -d ' ' -f 1 > stolen.txt
+sort -R words.txt | head -n 1 | tr -d '\n' | shasum -a 256 | cut -d ' ' -f 1 > stolen.txt
 ```
 
 **Try it:** `stolen.txt` holds a fingerprint, and it can't be turned back into the password. Find the password anyway, using `words.txt`. Store it in a variable called `GUESS`.
@@ -208,7 +216,7 @@ shuf -n 1 words.txt | tr -d '\n' | sha256sum | cut -d ' ' -f 1 > stolen.txt
 **Check yourself**
 
 ```bash
-printf %s "$GUESS" | sha256sum | cut -d ' ' -f 1 | diff - stolen.txt && echo "cracked"
+printf %s "$GUESS" | shasum -a 256 | cut -d ' ' -f 1 | diff - stolen.txt && echo "cracked"
 ```
 
 ```text
@@ -220,7 +228,7 @@ cracked
 
 ```bash
 while read -r word; do
-  hash=$(printf %s "$word" | sha256sum | cut -d ' ' -f 1)
+  hash=$(printf %s "$word" | shasum -a 256 | cut -d ' ' -f 1)
   [ "$hash" = "$(cat stolen.txt)" ] && GUESS=$word
 done < words.txt
 echo "$GUESS"
@@ -230,7 +238,7 @@ You never reverse the fingerprint. You make a fingerprint of every guess and com
 
 </details>
 
-**Go further:** run `time openssl passwd -6 password` and compare it with `time printf %s password | sha256sum`. Good systems store the slow kind, with a random part added to each password.
+**Go further:** on a Mac, run `brew install openssl` first. Run `time openssl passwd -6 password` and compare it with `time printf %s password | shasum -a 256`. Good systems store the slow kind, with a random part added to each password.
 
 ### 3. Find a password in Git history
 

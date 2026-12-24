@@ -22,7 +22,7 @@ After this chapter you can see what a machine is doing, find out which program i
 
 ## Commands
 
-These are for bash. They were run on Ubuntu 24.04 with bash 5.2, and have not been tried on a Mac. Seeing other people's processes usually needs `sudo`.
+These are for bash. They were run on Ubuntu 24.04 with bash 5.2, and written to work on a Mac too, but have not been tried on one. Seeing other people's processes usually needs `sudo`.
 
 ### See what is running
 
@@ -32,7 +32,13 @@ These are for bash. They were run on Ubuntu 24.04 with bash 5.2, and have not be
 ps -ef --forest | less -S
 ```
 
-The arrow keys scroll sideways, and `q` quits.
+On a Mac:
+
+```bash
+ps -ef | less -S
+```
+
+The arrow keys scroll sideways, and `q` quits. The Mac version is a plain list. `brew install pstree` gives you a tree.
 
 #### Find a process by name
 
@@ -40,7 +46,13 @@ The arrow keys scroll sideways, and `q` quits.
 pgrep -af python
 ```
 
-`-f` searches the whole command, and `-a` shows it.
+On a Mac:
+
+```bash
+pgrep -fl python
+```
+
+`-f` searches the whole command, and the other letter shows it.
 
 #### How many processes each user has
 
@@ -54,18 +66,24 @@ ps -eo user= | sort | uniq -c | sort -rn
 top -p "$(pgrep -d, python)"
 ```
 
+On a Mac, for the newest one:
+
+```bash
+top -pid "$(pgrep -n python)"
+```
+
 #### Where a process was started, and from which file
 
 ```bash
-readlink /proc/$PID/cwd /proc/$PID/exe
+lsof -a -p "$PID" -d cwd,txt
 ```
 
-Set `PID` to the process number first.
+Set `PID` to the process number first. The `cwd` line is the folder, and the first `txt` line is the program.
 
 #### When the machine last started
 
 ```bash
-uptime -s
+who -b
 ```
 
 ### Find who is using something
@@ -87,7 +105,7 @@ lsof -nP -iTCP -sTCP:LISTEN
 #### Who has a file open
 
 ```bash
-fuser -v app.log
+lsof app.log
 ```
 
 #### Files a program has open
@@ -120,6 +138,8 @@ Give it a few seconds to finish its work. `kill -9` ends it at once, with no cha
 timeout 30 python3 report.py
 ```
 
+On a Mac, `timeout` comes with `brew install coreutils`.
+
 #### Run something with low priority
 
 ```bash
@@ -132,6 +152,8 @@ nice -n 19 tar -czf backup.tar.gz project
 taskset -c 0 python3 report.py
 ```
 
+This is only for Linux. A Mac has no command for it.
+
 ### Measure
 
 #### Is it the processor, the memory or the disk?
@@ -140,7 +162,16 @@ taskset -c 0 python3 report.py
 vmstat 2 5
 ```
 
-Ignore the first line, which is an average since the machine started. High `us` and `sy` mean a busy processor, `si` and `so` above zero mean too little memory, and high `wa` means waiting for the disk.
+On Linux, ignore the first line, which is an average since the machine started. High `us` and `sy` mean a busy processor, `si` and `so` above zero mean too little memory, and high `wa` means waiting for the disk.
+
+On a Mac:
+
+```bash
+top -l 2 -n 5 -o cpu
+memory_pressure | tail -n 1
+```
+
+Use the second list that `top` prints. The last command shows how much memory is free.
 
 #### Which disk is busy
 
@@ -150,12 +181,26 @@ iostat -dx 2 5
 
 This comes with the `sysstat` package.
 
+On a Mac:
+
+```bash
+iostat -d -w 2 -c 5
+```
+
 ### Look inside
+
+`strace` exists only on Linux. A Mac has `fs_usage`, which needs `sudo` and shows less. To use `strace` on a Mac, open a [Linux container](containers.md) and install it there.
 
 #### Which files a program tries to open
 
 ```bash
 strace -f -e trace=openat cat notes.txt
+```
+
+On a Mac, start this and then run `cat notes.txt` in another window:
+
+```bash
+sudo fs_usage -w -f pathname cat
 ```
 
 #### Where the time goes, by system call
@@ -177,6 +222,12 @@ while inotifywait -qq -r -e close_write src; do echo "changed"; done
 ```
 
 This comes with the `inotify-tools` package.
+
+On a Mac, after `brew install fswatch`:
+
+```bash
+fswatch -o src | while read -r; do echo "changed"; done
+```
 
 ## Exercises
 
@@ -236,7 +287,7 @@ If you stop partway, run `kill "$SERVER_PID"` before you clean up.
 
 ### 2. Ask a failing program what it wants
 
-**Goal:** You will have used `strace` to fix a program that gives a useless error. This one needs `strace` installed.
+**Goal:** You will have used `strace` to fix a program that gives a useless error. This one needs `strace`, which exists only on Linux.
 
 **Set up**
 
@@ -250,6 +301,13 @@ try:
 except OSError:
     sys.exit("Something went wrong.")
 EOF
+```
+
+On a Mac, continue inside a Linux container. This needs Docker:
+
+```console
+docker run --rm -it -v "$LAB":/lab -w /lab ubuntu:24.04 bash
+apt-get update && apt-get install -y python3 strace
 ```
 
 **Try it:** Run `python3 report.py`. Without reading the script, find out which file it is looking for. Then create that file with your name in it.
@@ -275,7 +333,7 @@ echo "Sam" > settings/report.ini
 
 </details>
 
-**Go further:** take away your own read permission with `chmod 000 settings/report.ini`, trace it again, and see how the error differs.
+**Go further:** delete `report.ini`, make a folder with the same name in its place, trace it again, and see how the error differs.
 
 ### 3. Get back space from a deleted file
 
@@ -285,7 +343,7 @@ echo "Sam" > settings/report.ini
 
 ```bash
 LAB=$(mktemp -d) && cd "$LAB"
-head -c 50M /dev/zero > huge.log
+head -c 50000000 /dev/zero > huge.log
 tail -f huge.log > /dev/null &
 HOLDER=$!
 sleep 1
@@ -318,4 +376,4 @@ kill "$(lsof -t -a +L1 -c tail 2>/dev/null)"
 
 If you stop partway, run `kill "$HOLDER"` before you clean up.
 
-**Go further:** before you stop the program, get the file back by copying it out of `/proc`. Look in `/proc/$HOLDER/fd`.
+**Go further:** before you stop the program, get the file back by copying it out of `/proc`. Look in `/proc/$HOLDER/fd`. A Mac has no `/proc`, so this part is only for Linux.

@@ -29,7 +29,7 @@ After this chapter you can take a web request apart, find out why a page is slow
 
 ## Commands
 
-These are for bash. They were run on Ubuntu 24.04 with bash 5.2, and have not been tried on a Mac. Commands that need the internet, another machine or an extra tool have not been tested.
+These are for bash. They were run on Ubuntu 24.04 with bash 5.2, and written to work on a Mac too, but have not been tried on one. Commands that need the internet, another machine or an extra tool have not been tested.
 
 ### Ask for a page
 
@@ -138,6 +138,8 @@ Without `--bind`, everyone on your network can read the folder.
 ```bash
 sudo nginx -t && sudo nginx -s reload
 ```
+
+With Nginx from Homebrew on a Mac, leave out `sudo`.
 
 ## Exercises
 

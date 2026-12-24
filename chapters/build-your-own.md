@@ -22,7 +22,7 @@ After this chapter you will have written small versions of tools you use every d
 
 ## Commands
 
-These help you see what is underneath. They were run on Ubuntu 24.04 with bash 5.2, and have not been tried on a Mac.
+These help you see what is underneath. They were run on Ubuntu 24.04 with bash 5.2, and written to work on a Mac too, but have not been tried on one.
 
 #### The raw bytes of a file
 
@@ -42,12 +42,12 @@ file /bin/ls
 objdump -d /bin/ls | less
 ```
 
-This comes with the `binutils` package.
+On Linux this comes with the `binutils` package, and on a Mac with `xcode-select --install`.
 
 #### The machine code your own C program turns into
 
 ```bash
-gcc -O1 -S -o - hello.c
+cc -O1 -S -o - hello.c
 ```
 
 #### What a program asks the system to do
@@ -55,6 +55,8 @@ gcc -O1 -S -o - hello.c
 ```bash
 strace -f sh -c 'echo hello > out.txt'
 ```
+
+`strace` exists only on Linux. On a Mac, run it in a [Linux container](containers.md).
 
 Read this before you write your own shell in exercise 3.
 
@@ -86,7 +88,7 @@ db_set size 10
 db_set color dark green
 db_get color
 db_get size
-wc -l < data.log
+grep -c '' data.log
 ```
 
 ```text

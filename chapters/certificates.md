@@ -24,7 +24,7 @@ After this chapter you can read a certificate, make your own, and work out why a
 
 ## Commands
 
-These are for bash. They were run on Ubuntu 24.04 with bash 5.2, and have not been tried on a Mac. Commands that need the internet, another machine or an extra tool have not been tested. They use OpenSSL 3.
+These are for bash. They were run on Ubuntu 24.04 with bash 5.2, and written to work on a Mac too, but have not been tried on one. Commands that need the internet, another machine or an extra tool have not been tested. They use OpenSSL 3. A Mac comes with LibreSSL under the same name, which lacks some options, so run `brew install openssl` first and check that `openssl version` says OpenSSL.
 
 ### Look at a site
 
@@ -61,7 +61,7 @@ openssl x509 -in site.crt -noout -text
 #### Only the names it covers
 
 ```bash
-openssl x509 -in site.crt -noout -ext subjectAltName
+openssl x509 -in site.crt -noout -text | grep -A 1 "Alternative Name"
 ```
 
 Browsers check these names and ignore the older "common name".
@@ -268,7 +268,7 @@ hello over TLS
 <summary>Answer</summary>
 
 ```bash
-openssl req -x509 -newkey rsa:2048 -nodes -keyout ca.key -out ca.crt -days 30 -subj "/CN=My lab authority" 2> /dev/null
+openssl req -x509 -newkey rsa:2048 -nodes -keyout ca.key -out ca.crt -days 30 -subj "/CN=My lab authority" -addext "basicConstraints=critical,CA:TRUE" 2> /dev/null
 openssl req -newkey rsa:2048 -nodes -keyout site.key -out site.csr -subj "/CN=localhost" 2> /dev/null
 openssl x509 -req -in site.csr -CA ca.crt -CAkey ca.key -days 30 -out site.crt -extfile <(echo "subjectAltName=DNS:localhost") 2> /dev/null
 python3 server.py > /dev/null 2>&1 &
