@@ -6,16 +6,35 @@ After this chapter you can move around a terminal quickly, control where a comma
 
 ## Picks
 
+### Tools
+
+- [GNU Bash](https://www.gnu.org/software/bash/): the shell every command in this book is written for.
+- [Zsh](https://www.zsh.org/): the default shell on a Mac, so worth knowing even if you script in bash.
 - [tmux](https://github.com/tmux/tmux/wiki): keep work running after you disconnect, and split one terminal into several.
 - [fzf](https://github.com/junegunn/fzf): search your history, files or any list by typing a few letters.
-- [Starship](https://github.com/starship/starship): get the same prompt in bash, zsh and fish.
-- [micro](https://github.com/micro-editor/micro): edit a file at once, with normal copy and paste keys.
-- [Vim](https://www.vim.org/): edit files on almost any server you log in to. Keep the [cheat sheet](https://vim.rtorr.com/) open at first.
-- [tldr](https://github.com/tldr-pages/tldr): see a few useful examples instead of the whole manual.
-- [explainshell](https://explainshell.com/): paste a command you found and see what each part does.
+- [Starship](https://github.com/starship/starship): one prompt setup that works in bash, zsh and fish.
+- [micro](https://github.com/micro-editor/micro): a terminal editor you can use at once, with normal copy and paste keys.
+- [Vim](https://www.vim.org/): already installed on most servers you will log in to.
+- [Visual Studio Code](https://code.visualstudio.com/): an editor that also handles remote machines and containers.
+- [Kitty](https://sw.kovidgoyal.net/kitty/): a fast terminal with tabs, splits and images.
+- [Alacritty](https://github.com/alacritty/alacritty): a fast terminal that does very little else, for use with tmux.
+- [Tig](https://jonas.github.io/tig/): browse Git history without leaving the terminal.
+- [tldr](https://github.com/tldr-pages/tldr): see the five examples you wanted instead of the whole manual.
 - [ShellCheck](https://www.shellcheck.net/): find the bugs in a shell script before you run it.
-- [The art of command line](https://github.com/jlevy/the-art-of-command-line): decide what to learn next from a one-page tour.
-- [Shell style guide](https://google.github.io/styleguide/shellguide.html): write scripts that other people can read.
+- [explainshell](https://explainshell.com/): paste a command and see what each part does.
+
+### Learn more
+
+- [The art of command line](https://github.com/jlevy/the-art-of-command-line): a one-page tour of what to learn next.
+- [Linux upskill challenge](https://github.com/livialima/linuxupskillchallenge): a month of short daily tasks on a real server.
+- [Shell style guide](https://google.github.io/styleguide/shellguide.html): rules for shell scripts other people can read.
+- [Bash Hackers wiki](https://bash-hackers.gabe565.com/): look up how a bash feature really behaves.
+- [Pure bash bible](https://github.com/dylanaraps/pure-bash-bible): do common text jobs in bash alone. It is archived, so no longer updated.
+- [Vim cheat sheet](https://vim.rtorr.com/): Vim keys on one page.
+- [cheat.sh](https://cheat.sh/): get command examples with `curl`, with nothing to install.
+- [Devhints](https://devhints.io/): short cheat sheets for many tools.
+- [DevDocs](https://devdocs.io/): search the documentation of many languages at once, even offline.
+- [Julia Evans' drawings](https://drawings.jvns.ca/): Unix and networking ideas as one-page drawings.
 
 ## Commands
 
@@ -310,3 +329,78 @@ tmux runs in the background and owns the script, so closing your terminal does n
 Before you clean up, stop the session with `tmux kill-session -t lab`.
 
 **Go further:** close the terminal window completely, open a new one, and get back to the script.
+
+### 4. Clean up a messy PATH
+
+**Goal:** You will have removed the repeats from a list without changing its order.
+
+**Set up**
+
+```bash
+LAB=$(mktemp -d) && cd "$LAB"
+DEMO_PATH=/usr/local/bin:/usr/bin:/bin:/usr/local/bin:/opt/tools:/usr/bin
+```
+
+**Try it:** Print the folders in `$DEMO_PATH` one per line, without repeats, in their original order. The order matters because the shell uses the first match it finds in `PATH`.
+
+**Check yourself:** your command prints
+
+```text
+/usr/local/bin
+/usr/bin
+/bin
+/opt/tools
+```
+
+<details>
+<summary>Answer</summary>
+
+```bash
+tr : '\n' <<< "$DEMO_PATH" | awk '!seen[$0]++'
+```
+
+`seen[$0]++` is 0 the first time a line appears, so `!` makes it true and `awk` prints the line. `sort -u` also removes repeats, but it loses the order.
+
+</details>
+
+**Go further:** run it on your real `$PATH`. It only prints, so nothing changes.
+
+### 5. Delete everything except your notes
+
+**Goal:** You will have deleted by exception, after checking the list first.
+
+**Set up**
+
+```bash
+LAB=$(mktemp -d) && cd "$LAB"
+touch notes.md todo.md draft.tmp debug.log old.bak .env
+```
+
+**Try it:** Delete every file that does not end in `.md`. Run `pwd` to confirm you are in the temporary folder, and preview the list with `ls` before you use `rm`. Guess what happens to `.env` before you look.
+
+**Check yourself**
+
+```bash
+ls -A
+```
+
+```text
+.env
+notes.md
+todo.md
+```
+
+<details>
+<summary>Answer</summary>
+
+```bash
+shopt -s extglob
+ls -d !(*.md)
+rm -- !(*.md)
+```
+
+`!(...)` means "anything except", and it needs the bash option `extglob`. Patterns skip hidden files, so `.env` survives.
+
+</details>
+
+**Go further:** do the same with `find`, and decide whether it should also delete `.env`.
