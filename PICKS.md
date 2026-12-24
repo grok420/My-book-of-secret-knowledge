@@ -1,6 +1,6 @@
 # Picks
 
-The original list has 901 links. This is a proposed cut to 132, with 26 close calls to decide. Edit this file: uncheck what you don't want, and check what you want back.
+The original list has 897 links. This is a proposed cut to 132, with 26 close calls to decide. Edit this file: uncheck what you don't want, and check what you want back.
 
 These are proposals, not Eric's recommendations. The cut favors tools that are still maintained, that do a job nothing else here does, and that fit the command line, networking and containers. Social media accounts, lists of other lists, duplicates and dead projects went first.
 
@@ -11,8 +11,8 @@ The shell one-liners are not in these numbers. They are sorted when they move in
 | Original chapter | Links | Keep | Close call | Drop |
 |---|--:|--:|--:|--:|
 | CLI Tools | 178 | 43 | 7 | 128 |
-| GUI Tools | 23 | 8 | 0 | 15 |
-| Web Tools | 167 | 17 | 4 | 146 |
+| GUI Tools | 22 | 8 | 0 | 14 |
+| Web Tools | 164 | 17 | 4 | 143 |
 | Systems, Services | 28 | 7 | 2 | 19 |
 | Networks | 4 | 1 | 0 | 3 |
 | Containers and orchestration | 25 | 7 | 2 | 16 |
@@ -22,7 +22,7 @@ The shell one-liners are not in these numbers. They are sorted when they move in
 | Hacking and penetration testing | 201 | 14 | 4 | 183 |
 | Your daily knowledge and news | 16 | 0 | 1 | 15 |
 | Other Cheat Sheets | 13 | 3 | 1 | 9 |
-| **Total** | **901** | **132** | **26** | **743** |
+| **Total** | **897** | **132** | **26** | **739** |
 
 ## Proposed keeps
 

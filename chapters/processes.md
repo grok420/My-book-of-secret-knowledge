@@ -117,7 +117,7 @@ Give it a few seconds to finish its work. `kill -9` ends it at once, with no cha
 #### Give up after a time limit
 
 ```bash
-timeout 30 ping example.com
+timeout 30 python3 report.py
 ```
 
 #### Run something with low priority

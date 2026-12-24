@@ -23,7 +23,7 @@ After this chapter you can run a program in a container, build your own image, a
 
 ## Commands
 
-These are for Docker. They were run on Ubuntu 24.04 with Docker 29, and have not been tried on a Mac or in Docker Desktop.
+These are for Docker. They were run on Ubuntu 24.04 with Docker 29, and have not been tried on a Mac or in Docker Desktop. The ones that use `nginx`, Hadolint or Trivy have not been tested.
 
 ### Run something
 

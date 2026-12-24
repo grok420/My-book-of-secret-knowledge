@@ -24,7 +24,7 @@ After this chapter you can read a certificate, make your own, and work out why a
 
 ## Commands
 
-These are for bash. They were run on Ubuntu 24.04 with bash 5.2, and have not been tried on a Mac. They use OpenSSL 3.
+These are for bash. They were run on Ubuntu 24.04 with bash 5.2, and have not been tried on a Mac. Commands that need the internet, another machine or an extra tool have not been tested. They use OpenSSL 3.
 
 ### Look at a site
 
