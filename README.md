@@ -16,6 +16,17 @@ It is kept by [Eric](https://github.com/grok420), for anyone who learns Linux, n
 2. Do its [first exercise](chapters/command-line.md#1-separate-the-good-news-from-the-bad). It takes about five minutes.
 3. Pick your next one from the [list of exercises](EXERCISES.md).
 
+## On a Mac
+
+Do this once before the exercises. The first command installs Git, Python and a C compiler, and the second needs [Homebrew](https://brew.sh/).
+
+```bash
+xcode-select --install
+brew install tmux jq nmap socat fswatch openssl
+```
+
+Then type `bash` whenever you open Terminal, because it starts in Zsh and the exercises are written for bash. The old bash that comes with a Mac is enough. Where a command differs on a Mac, the chapter shows the Mac version next to it.
+
 ## Chapters
 
 - [Command line](chapters/command-line.md): move around quickly, control output, and keep work running.

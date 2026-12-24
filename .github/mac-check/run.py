@@ -18,7 +18,7 @@ def run(script,limit=45):
     try: os.kill(pid,9)
     except OSError: pass
     os.close(fd); os.waitpid(pid,0)
-    return ok,out.decode(errors='replace').replace('\r\n','\n').replace('@@END','')
+    return ok,out.decode(errors='replace').replace('\r','').replace('@@END','')
 b=lambda x:'\n'.join(re.findall(r'```bash\n(.*?)```',x,re.S))
 bad=0
 for c in chs:
