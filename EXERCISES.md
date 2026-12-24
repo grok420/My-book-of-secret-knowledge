@@ -2,7 +2,7 @@
 
 Every hands-on task in the book. Each one works in its own temporary folder and takes five to fifteen minutes. The answer is folded away until you want it.
 
-They were run on Ubuntu 24.04 with bash 5.2, and have not been tried on a Mac.
+They were run on Ubuntu 24.04 with bash 5.2. All except the container ones were also run there with bash 3.2, the old version that comes with a Mac. None have been tried on a real Mac yet.
 
 ## Command line
 

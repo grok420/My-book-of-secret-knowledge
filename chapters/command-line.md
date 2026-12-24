@@ -38,7 +38,7 @@ After this chapter you can move around a terminal quickly, control where a comma
 
 ## Commands
 
-These are for bash. They were run on Ubuntu 24.04 with bash 5.2, and written to work on a Mac too, but have not been tried on one.
+These are for bash. They were run on Ubuntu 24.04 with bash 5.2. The Mac versions are written from what differs there, and have not been tried on a real Mac.
 
 ### Get around
 

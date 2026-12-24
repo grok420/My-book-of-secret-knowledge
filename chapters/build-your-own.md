@@ -22,7 +22,7 @@ After this chapter you will have written small versions of tools you use every d
 
 ## Commands
 
-These help you see what is underneath. They were run on Ubuntu 24.04 with bash 5.2, and written to work on a Mac too, but have not been tried on one.
+These help you see what is underneath. They were run on Ubuntu 24.04 with bash 5.2. The Mac versions are written from what differs there, and have not been tried on a real Mac.
 
 #### The raw bytes of a file
 

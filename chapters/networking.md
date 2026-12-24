@@ -33,7 +33,7 @@ After this chapter you can tell why two machines are not talking, look up anythi
 
 ## Commands
 
-These are for bash. They were run on Ubuntu 24.04 with bash 5.2, and written to work on a Mac too, but have not been tried on one. Commands that need the internet, another machine or an extra tool have not been tested. Scan and capture only on networks you own or have permission to test.
+These are for bash. They were run on Ubuntu 24.04 with bash 5.2. The Mac versions are written from what differs there, and have not been tried on a real Mac. Commands that need the internet, another machine or an extra tool have not been tested. Scan and capture only on networks you own or have permission to test.
 
 ### Check your own machine
 

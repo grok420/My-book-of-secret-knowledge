@@ -24,7 +24,7 @@ After this chapter you can read a certificate, make your own, and work out why a
 
 ## Commands
 
-These are for bash. They were run on Ubuntu 24.04 with bash 5.2, and written to work on a Mac too, but have not been tried on one. Commands that need the internet, another machine or an extra tool have not been tested. They use OpenSSL 3. A Mac comes with LibreSSL under the same name, which lacks some options, so run `brew install openssl` first and check that `openssl version` says OpenSSL.
+These are for bash. They were run on Ubuntu 24.04 with bash 5.2. The Mac versions are written from what differs there, and have not been tried on a real Mac. Commands that need the internet, another machine or an extra tool have not been tested. They use OpenSSL 3. A Mac comes with LibreSSL under the same name, which lacks some options, so run `brew install openssl` first and check that `openssl version` says OpenSSL.
 
 ### Look at a site
 

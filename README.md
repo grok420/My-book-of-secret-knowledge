@@ -25,7 +25,7 @@ xcode-select --install
 brew install tmux jq nmap socat fswatch openssl
 ```
 
-Then type `bash` whenever you open Terminal, because it starts in Zsh and the exercises are written for bash. The old bash that comes with a Mac is enough. Where a command differs on a Mac, the chapter shows the Mac version next to it.
+Then type `bash` whenever you open Terminal, because it starts in Zsh and the exercises are written for bash. The old bash that comes with a Mac is enough. Where a command differs on a Mac, the chapter shows the Mac version next to it. None of this has been tried on a real Mac yet, so expect a rough edge or two.
 
 ## Chapters
 
