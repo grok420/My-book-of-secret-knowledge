@@ -298,11 +298,11 @@ identical
 ```bash
 nc -d -l 127.0.0.1 5055 > receiver/photo.raw &
 sleep 1
-nc -N 127.0.0.1 5055 < sender/photo.raw
+nc -w 1 127.0.0.1 5055 < sender/photo.raw
 wait
 ```
 
-On a Mac, leave out `-N`. On Linux it closes the connection at the end of the file, so that the receiver knows it is done. The Mac version does that by itself. `-d` stops the listener from reading your keyboard while it is in the background.
+`-w 1` closes the connection after one quiet second, so that the receiver knows the file is done. `-d` stops the listener from reading your keyboard while it is in the background.
 
 </details>
 
