@@ -26,7 +26,7 @@ After this chapter you can find any file, pull answers out of logs and settings,
 
 ## Commands
 
-These are for bash. They were run on Ubuntu 24.04 with bash 5.2. The Mac versions are written from what differs there, and have not been tried on a real Mac.
+These are for bash. They were run on Ubuntu 24.04 with bash 5.2. The exercises, and the commands that differ on a Mac, were also run on macOS 27.
 
 ### Find files
 
@@ -320,7 +320,7 @@ EOF
 
 **Try it:** Count the requests from each address, with the busiest at the top. Then show only the requests that failed with a status in the 500s. Two lines contain `500` but did not fail, so searching for `500` is not enough.
 
-**Check yourself:** your two commands print
+**Check yourself:** your two commands print this, though a Mac puts fewer spaces before the counts:
 
 ```text
       3 192.0.2.10

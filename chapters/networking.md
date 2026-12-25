@@ -33,7 +33,7 @@ After this chapter you can tell why two machines are not talking, look up anythi
 
 ## Commands
 
-These are for bash. They were run on Ubuntu 24.04 with bash 5.2. The Mac versions are written from what differs there, and have not been tried on a real Mac. Commands that need the internet, another machine or an extra tool have not been tested. Scan and capture only on networks you own or have permission to test.
+These are for bash. They were run on Ubuntu 24.04 with bash 5.2. The exercises, and the commands that differ on a Mac, were also run on macOS 27. The exercises that need `nmap` or `socat`, and the commands that need `sudo`, were not tried there. Commands that need the internet, another machine or an extra tool have not been tested. Scan and capture only on networks you own or have permission to test.
 
 ### Check your own machine
 
@@ -200,8 +200,8 @@ Try it against your own test server. This is why passwords should never travel o
 #### Send a folder to another machine
 
 ```bash
-nc -d -l 5000 | tar -xzf -
-tar -czf - project | nc -N 192.168.1.10 5000
+nc -d -l 5055 | tar -xzf -
+tar -czf - project | nc -N 192.168.1.10 5055
 ```
 
 Start the first command on the receiving machine, then the second on the sending one. On a Mac, leave out `-N`. Nothing is encrypted, so use it only on a network you trust.

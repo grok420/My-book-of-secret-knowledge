@@ -2,7 +2,7 @@
 
 Every hands-on task in the book. Each one works in its own temporary folder and takes five to fifteen minutes. The answer is folded away until you want it.
 
-They were run on Ubuntu 24.04 with bash 5.2. All except the container ones were also run there with bash 3.2, the old version that comes with a Mac. None have been tried on a real Mac yet.
+They were run on Ubuntu 24.04 with bash 5.2. 25 of the 32 were also run on macOS 27 with the bash that comes with it. Not tried on a Mac: the tmux, `nmap` and `socat` ones and the three container ones. The `strace` one works only on Linux.
 
 ## Command line
 
