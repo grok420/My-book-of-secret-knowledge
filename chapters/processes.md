@@ -22,7 +22,7 @@ After this chapter you can see what a machine is doing, find out which program i
 
 ## Commands
 
-These are for bash. They were run on Ubuntu 24.04 with bash 5.2. The exercises, and the commands that differ on a Mac, were also run on macOS 27. The commands there that need `sudo` were not tried. `fswatch` was not tried there. Seeing other people's processes usually needs `sudo`.
+These are for bash. They were run on Ubuntu 24.04 with bash 5.2. The exercises, and the commands that differ on a Mac, were also run on macOS 27. `fswatch` and the commands there that need `sudo` were not tried. Seeing other people's processes usually needs `sudo`.
 
 ### See what is running
 
