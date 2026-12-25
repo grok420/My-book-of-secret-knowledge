@@ -1,56 +1,31 @@
 # Contributing
 
-  > _A real community, however, exists only when its members interact in a meaningful way that deepens their understanding of each other and leads to learning._
+Corrections and suggestions are welcome as [pull requests](https://github.com/grok420/My-book-of-secret-knowledge/pulls) against the `master` branch.
 
-If you would like to support this project, have an interesting idea how to improve the operation of this tool, or if you found some errors - fork this, add your fixes, and add a pull request of your branch to the **master branch**.
+## Before you start
 
-## Suggesting changes
+- Read the [design rules](../DESIGN.md). Every page follows them.
+- Keep one change to one pull request, and say what problem it solves.
+- Follow the [code of conduct](CODE_OF_CONDUCT.md).
 
-[Pull requests](https://github.com/grok420/My-book-of-secret-knowledge/pulls) are the preferred channel for bug reports, suggestions and fixes, but please respect the following restrictions:
+## Adding a tool
 
-* Please **do not** use pull requests for personal support requests (use
-  [Stack Overflow](https://stackoverflow.com) or IRC)
+Say when to reach for it, in one sentence. It should still be maintained and do a job that nothing else in the book does.
 
-* Please **do not** derail or troll discussions. Keep the discussion on topic and
-  respect the opinions of others
+## Adding a command or an exercise
 
-## Signature of commit
+Run it first, and say which system you ran it on. Exercises must stay inside their own temporary folder and must not need root.
 
-Moving forward all commits to this project must include a "signed-off-by" line indicating the name and email address of the contributor signing off on the change. To enable signatures add the following lines to `.git/hooks/prepare-commit-msg` :
+## Checking links
 
-```
-SOB=$(git var GIT_AUTHOR_IDENT | sed -n 's/^\(.*>\).*$/- signed-off-by: \1/p')
-grep -qs "^$SOB" "$1" || echo "$SOB" >> "$1"
-```
-
-## Pull requests
-
-When creating a pull request, please heed the following:
-
-- Base your code on the latest master branch to avoid manual merges
-- Code review may ensue in order to help shape your proposal
-- Explain the problem and your proposed solution
-- One-line description - please don't continue the description on new lines
-
-## How to find broken links?
+This prints every link that does not answer with a success code:
 
 ```bash
-git clone https://github.com/grok420/My-book-of-secret-knowledge && cd My-book-of-secret-knowledge
-
-for i in $(sed -n 's/.*href="\([^"]*\).*/\1/p' README.md | grep -v "^#") ; do
-
-  _rcode=$(curl -s -o /dev/null -w "%{http_code}" "$i")
-
-  if [[ "$_rcode" != "2"* ]] ; then echo " -> $i - $_rcode" ; fi
-
+grep -rhoE '\]\(https?://[^)]+\)' README.md chapters | tr -d '()]' | sort -u |
+while read -r url; do
+  code=$(curl -sL -m 15 -o /dev/null -w '%{http_code}' "$url")
+  [[ $code == 2* ]] || echo "$code $url"
 done
 ```
 
-Result:
-
-```bash
- -> https://ghostproject.fr/ - 503
- -> http://www.mmnt.net/ - 302
- -> https://search.weleakinfo.com/ - 503
- [...]
-```
+A 403, a 429 or a timeout does not prove that a link is dead, so open it in a browser before you remove it.
