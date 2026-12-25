@@ -1,0 +1,29 @@
+name: Exercises
+on:
+  pull_request:
+  push:
+    branches: [master]
+permissions:
+  contents: read
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install the tools the exercises name
+        run: |
+          if [ "$RUNNER_OS" = Linux ]; then
+            sudo apt-get update -q
+            sudo apt-get install -y -q strace socat tmux dnsutils nmap netcat-openbsd
+          else
+            brew install -q socat tmux nmap
+          fi
+      - name: Start Python once, so the first exercise does not pay for it
+        run: python3 -c 'import http.server, socket, json, ssl'
+      - name: Check every exercise
+        run: python3 scripts/check_exercises.py --shell /bin/bash

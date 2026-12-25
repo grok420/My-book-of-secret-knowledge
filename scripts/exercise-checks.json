@@ -1,0 +1,168 @@
+{
+  "_about": "Recipes for exercises that cannot be checked by running Set up, Answer, Check yourself in that order. Keys are chapter#number. steps: setup, try, answer, answer:N, check, or sh:<shell>. expect: patterns that Check yourself must print. needs: commands that must be installed. See scripts/check_exercises.py.",
+  "command-line#3": {
+    "needs": [
+      "tmux"
+    ],
+    "only_ci": "it starts a session on the machine's tmux server",
+    "steps": [
+      "setup",
+      "sh:tmux new -d -s lab 'bash slow.sh'; sleep 2",
+      "check",
+      "sh:tmux kill-session -t lab"
+    ],
+    "expect": [
+      "^lab:"
+    ]
+  },
+  "processes#2": {
+    "only_on": [
+      "Linux"
+    ],
+    "needs": [
+      "strace"
+    ],
+    "expect": [
+      "Report ready for Sam"
+    ]
+  },
+  "networking#1": {
+    "replace": {
+      "Darwin": [
+        [
+          "nc -N ",
+          "nc "
+        ]
+      ]
+    }
+  },
+  "networking#3": {
+    "needs": [
+      "dig"
+    ],
+    "steps": [
+      "setup",
+      "answer",
+      "sh:kill \"$LISTENER\"",
+      "check",
+      "sh:LC_ALL=C grep -a -q 'secret.example' question.bin && echo question-captured"
+    ],
+    "expect": [
+      "question-captured"
+    ]
+  },
+  "networking#4": {
+    "needs": [
+      "socat"
+    ]
+  },
+  "web#1": {
+    "expect": [
+      "^3 http://127\\.0\\.0\\.1:8090/treasure",
+      "X-Clue: well done"
+    ]
+  },
+  "web#2": {
+    "steps": [
+      "setup",
+      "sh:TOP=$(\n{answer}\n)",
+      "check",
+      "sh:[ \"$(echo \"$TOP\" | head -n 1 | cut -d ' ' -f 2)\" = \"$(curl -s http://127.0.0.1:8090/answer)\" ] && echo top-line-matches"
+    ],
+    "expect": [
+      "top-line-matches"
+    ]
+  },
+  "security#1": {
+    "steps": [
+      "setup",
+      "answer:0",
+      "try",
+      "check",
+      "sh:[ \"$(shasum -a 256 -c known-good.txt 2>/dev/null | grep -v OK | cut -d : -f 1)\" = \"$(grep -l v2 ./*.sh)\" ] && echo same-file"
+    ],
+    "expect": [
+      "same-file"
+    ]
+  },
+  "security#3": {
+    "expect": [
+      "blue-otter-42",
+      "Add config"
+    ]
+  },
+  "build-your-own#2": {
+    "steps": [
+      "setup",
+      "sh:python3 - '{answer_file}' <<'PY'\nimport sys\ns = open('server.py').read()\ns = s.replace('    # Your answer goes here.\\n', open(sys.argv[1]).read())\nopen('server.py', 'w').write(s)\nPY\npython3 server.py > /dev/null &\nsleep 1",
+      "check"
+    ]
+  },
+  "build-your-own#3": {
+    "expect": [
+      "it works",
+      "^(\\$ )*/$",
+      "nosuchthing",
+      "still here"
+    ]
+  },
+  "containers#1": {
+    "only_on": [
+      "Linux"
+    ],
+    "needs": [
+      "docker"
+    ],
+    "only_ci": "it pulls images and leaves a volume, a container or an image on the Docker host",
+    "steps": [
+      "setup",
+      "answer",
+      "check",
+      "sh:docker volume rm lab-notes > /dev/null"
+    ],
+    "expect": [
+      "^remember me$"
+    ]
+  },
+  "containers#2": {
+    "only_on": [
+      "Linux"
+    ],
+    "needs": [
+      "docker"
+    ],
+    "only_ci": "it pulls images and leaves a volume, a container or an image on the Docker host",
+    "steps": [
+      "setup",
+      "check",
+      "answer",
+      "sh:docker rm -f hungry > /dev/null"
+    ],
+    "expect": [
+      "^137 true$"
+    ]
+  },
+  "containers#3": {
+    "only_on": [
+      "Linux"
+    ],
+    "needs": [
+      "docker"
+    ],
+    "only_ci": "it pulls images and leaves a volume, a container or an image on the Docker host",
+    "steps": [
+      "setup",
+      "answer",
+      "check",
+      "sh:docker rmi -f lab-app > /dev/null"
+    ],
+    "expect": [
+      "^version 3$"
+    ]
+  },
+  "networking#2": {
+    "needs": [
+      "nmap"
+    ]
+  }
+}
