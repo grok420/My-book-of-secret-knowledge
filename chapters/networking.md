@@ -28,7 +28,7 @@ After this chapter you can tell why two machines are not talking, look up anythi
 ### Learn more
 
 - [howdns.works](https://howdns.works/): DNS as a comic.
-- [Let's code a TCP/IP stack](https://www.saminiir.com/lets-code-tcp-ip-stack-1-ethernet-arp/): learn networking by writing the network code.
+- [level-ip](https://github.com/saminiir/level-ip): learn networking by reading a small TCP/IP stack written in C.
 - [Mozilla's OpenSSH guide](https://infosec.mozilla.org/guidelines/openssh): copy a sensible SSH setup.
 
 ## Commands

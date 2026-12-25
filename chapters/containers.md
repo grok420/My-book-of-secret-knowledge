@@ -18,7 +18,6 @@ After this chapter you can run a program in a container, build your own image, a
 ### Learn more
 
 - [Docker cheat sheet](https://github.com/wsargent/docker-cheat-sheet): Docker commands grouped by job.
-- [contained.af](https://contained.af/): learn container limits by trying to escape them.
 - [Kubernetes the hard way](https://github.com/kelseyhightower/kubernetes-the-hard-way): build a cluster by hand once, so you know what the tools hide.
 
 ## Commands
